@@ -1,7 +1,8 @@
 // Aristotle Stokes
 class Enemy {
   // Member Variables
-  int hp, maxHp, defense, expReward, x, y, chosenMove;
+  int defense, expReward, x, y, chosenMove;
+  float hp, maxHp;
   PImage e1;
   Move bite, scratch, punch, burn;
   Move[] moves;
@@ -28,9 +29,9 @@ class Enemy {
     fill(0, 0, 200);
     image(e1, x, y);
     text("HP:", x, y);
-    text(hp, x+50, y);
+    text(int(hp), x+50, y);
     text("/", x+98, y);
-    text(maxHp, x+105, y);
+    text(int(maxHp), x+105, y);
   }
 
   void takeDamage() {
