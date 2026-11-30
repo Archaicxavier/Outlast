@@ -134,7 +134,7 @@ void keyPressed() {
     arrowY=-50;
   }
   if (keyCode==ENTER && abilities==false && spells==false && arrowX==293 && arrowY==936) {
-    bonjour.defence=bonjour.defence+10;
+    bonjour.defence=bonjour.defence*3;
     turn=false;
     arrowX=-50;
     arrowY=-50;
