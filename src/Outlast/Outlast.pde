@@ -82,6 +82,7 @@ void draw() {
   bonjour.display();
 }
 void keyPressed() {
+  if (turn==true) {
   if (keyCode==LEFT && abilities==false && spells==false) {
     arrowX=13;
   } else if (keyCode==RIGHT && abilities==false && spells==false) {
@@ -138,5 +139,6 @@ void keyPressed() {
     turn=false;
     arrowX=-50;
     arrowY=-50;
+  }
   }
 }
