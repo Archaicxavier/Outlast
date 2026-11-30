@@ -11,17 +11,17 @@ void setup() {
   bg1.resize(1950, 1025);
   bonjour = new Player(50, 50);
   Pmp=bonjour.mp;
-  Attack= new Move(50, 800, "Attack", "", "", true);
-  FlameSlash= new Move(50, 800, "Flame Slash", "Attack with your sword ablaze.", "2/" +Pmp, true);
-  RecklessHit= new Move(330, 800, "Reckless Hit", "Abandon all semblance of\n defence in favor of a stronger\n attack.", "2/" +bonjour.mp, true);
-  Burn= new Move(50, 800, "Burn", "Scorch an enemy with blazing\n fire.", "2/" +Pmp, false);
-  Freeze= new Move(330, 800, "Freeze", "Freeze an enemy in solid ice\n before shattering it.", "2/" +Pmp, false);
-  Flood= new Move(50, 880, "Shock", "Shock an enemy with a bolt \nfrom the heavens above.", "2/" +Pmp, false);
-  Shock= new Move(330, 880, "Flood", "Drown all enemies out with a\n flood", "2/" +Pmp, false);
-  Heal= new Move(50, 960, "Heal", "Restore some health to yourself", "2/" +Pmp, false);
-  Protect= new Move(330, 960, "Protect", "Create a barrier from thin air\n that increases your defense for\n 5 turns.", "2/" +Pmp, false);
-  Defend = new Move(330, 960, "Defend", "", "", true);
-  hola = new Enemy(1350, 100, 5);
+  Attack= new Move(50, 800, "Attack", "", true);
+  FlameSlash= new Move(50, 800, "Flame Slash", "Attack with your sword ablaze.",  true);
+  RecklessHit= new Move(330, 800, "Reckless Hit", "Abandon all semblance of\n defence in favor of a stronger\n attack.", true);
+  Burn= new Move(50, 800, "Burn", "Scorch an enemy with blazing\n fire.", false);
+  Freeze= new Move(330, 800, "Freeze", "Freeze an enemy in solid ice\n before shattering it.", false);
+  Flood= new Move(50, 880, "Shock", "Strike an enemy with a bolt \nfrom the heavens above.", false);
+  Shock= new Move(330, 880, "Flood", "Drown all enemies out with a\n flood", false);
+  Heal= new Move(50, 960, "Heal", "Restore some health to yourself", false);
+  Protect= new Move(330, 960, "Protect", "Create a barrier from thin air\n that increases your defense for\n 5 turns.",  false);
+  Defend = new Move(330, 960, "Defend", "",  true);
+  hola = new Enemy(1350, 100, 5, 15);
   turn=true;
 
   abilities=false;
@@ -58,23 +58,36 @@ void draw() {
 
     if (abilities == true && arrowX == 13 && arrowY == 776) {
       FlameSlash.desc();
+      text("2/" +Pmp, 1010, 1005);
     } else if (abilities == true && arrowX == 293 && arrowY == 776) {
       RecklessHit.desc();
+      text("2/" +Pmp, 1010, 1005);
     } else if (spells == true && arrowX == 293 && arrowY == 776) {
       Freeze.desc();
+      text("2/" +Pmp, 1010, 1005);
     } else if (spells == true && arrowX == 13 && arrowY == 776) {
       Burn.desc();
+      text("2/" +Pmp, 1010, 1005);
     } else if (spells == true && arrowX == 13 && arrowY == 856) {
       Flood.desc();
+      text("2/" +Pmp, 1010, 1005);
     } else if (spells == true && arrowX == 293 && arrowY == 856) {
       Shock.desc();
+      text("2/" +Pmp, 1010, 1005);
     } else if (spells == true && arrowX == 13 && arrowY == 936) {
       Heal.desc();
+      text("2/" +Pmp, 1010, 1005);
     } else if (spells == true && arrowX == 293 && arrowY == 936) {
       Protect.desc();
+      text("2/" +Pmp, 1010, 1005);
     }
   } else if (turn==false) {
-  
+    hola.attack();
+    turn=true;
+    arrowX=13;
+    arrowY=776;
+    abilities=false;
+    spells=false;
   }
   image(arrow, arrowX, arrowY);
 
@@ -83,33 +96,76 @@ void draw() {
 }
 void keyPressed() {
   if (turn==true) {
-   if (keyCode==ENTER && abilities==false && spells==false && arrowX==13 && arrowY==776) {
-    hola.hp=hola.hp-(bonjour.attack *(random(.9, 1.1)))+hola.defense;
-    turn=false;
-    arrowX=-50;
-    arrowY=-50;
-  }
-  if (keyCode==ENTER && abilities==false && spells==false && arrowX==293 && arrowY==936) {
-    bonjour.defence=bonjour.defence*3;
-    turn=false;
-    arrowX=-50;
-    arrowY=-50;
-  }
-    if (keyCode==ENTER && arrowX == 13 && arrowY == 776 && abilities == true) {
-    hola.hp=hola.hp-(bonjour.attack *(random(1.05, 1.2)))+hola.defense;
-    bonjour.mp-=2;
-    turn=false;
-    arrowX=-50;
-    arrowY=-50;
-    } if (abilities == true && arrowX == 293 && arrowY == 776) {
-     hola.hp=hola.hp-(bonjour.attack *(random(1.5, 2)))+hola.defense;
-    bonjour.mp-=2;
-    bonjour.defence=0;
-    turn=false;
-    arrowX=-50;
-    arrowY=-50;
+    if (keyCode==ENTER && abilities==false && spells==false && arrowX==13 && arrowY==776) {
+      hola.hp=hola.hp-(bonjour.attack *(random(.9, 1.1)))+hola.defense;
+      turn=false;
+      arrowX=-50;
+      arrowY=-50;
     }
-    if (keyCode==LEFT && abilities==false && spells==false) {
+    if (keyCode==ENTER && abilities==false && spells==false && arrowX==293 && arrowY==936) {
+      bonjour.defence=bonjour.defence*3;
+      turn=false;
+      arrowX=-50;
+      arrowY=-50;
+    }
+    if (keyCode==ENTER && arrowX == 13 && arrowY == 776 && abilities == true) {
+      hola.hp=hola.hp-(bonjour.attack *(random(1.05, 1.2)))+hola.defense;
+      bonjour.mp-=2;
+      turn=false;
+      arrowX=-50;
+      arrowY=-50;
+    }
+    if (keyCode==ENTER && abilities == true && arrowX == 293 && arrowY == 776) {
+      hola.hp=hola.hp-(bonjour.attack *(random(1.5, 2)))+hola.defense;
+      bonjour.mp-=2;
+      bonjour.defence=0;
+      turn=false;
+      arrowX=-50;
+      arrowY=-50;
+    }
+  if (keyCode==ENTER && spells == true && arrowX == 293 && arrowY == 776) {
+    hola.hp=hola.hp-(bonjour.wisdom *(random(.95, 1.15)))+hola.magDef;
+    bonjour.mp-=2;
+    turn=false;
+    arrowX=-50;
+    arrowY=-50;
+  }
+  if (keyCode==ENTER && spells == true && arrowX == 13 && arrowY == 776) {
+    hola.hp=hola.hp-(bonjour.wisdom *(random(.95, 1.15)))+hola.magDef;
+    bonjour.mp-=2;
+    turn=false;
+    arrowX=-50;
+    arrowY=-50;
+  }
+  if (keyCode==ENTER && spells == true && arrowX == 13 && arrowY == 856) {
+    hola.hp=hola.hp-(bonjour.wisdom *(random(.95, 1.15)))+hola.magDef;
+    bonjour.mp-=2;
+    turn=false;
+    arrowX=-50;
+    arrowY=-50;
+  }
+  if (keyCode==ENTER && spells == true && arrowX == 293 && arrowY == 856) {
+    hola.hp=hola.hp-(bonjour.wisdom *(random(.95, 1.15)))+hola.magDef;
+    bonjour.mp-=2;
+    turn=false;
+    arrowX=-50;
+    arrowY=-50;
+  }
+  if (keyCode==ENTER && spells == true && arrowX == 13 && arrowY == 936) {
+    hola.hp=hola.hp-(bonjour.wisdom *(random(.95, 1.15)))+hola.magDef;
+    bonjour.mp-=2;
+    turn=false;
+    arrowX=-50;
+    arrowY=-50;
+  }
+  if (keyCode==ENTER && spells == true && arrowX == 293 && arrowY == 936) {
+    hola.hp=hola.hp-(bonjour.wisdom *(random(.95, 1.15)))+hola.magDef;
+    bonjour.mp-=2;
+    turn=false;
+    arrowX=-50;
+    arrowY=-50;
+  }
+  if (keyCode==LEFT && abilities==false && spells==false) {
     arrowX=13;
   } else if (keyCode==RIGHT && abilities==false && spells==false) {
     arrowX=293;
@@ -154,5 +210,5 @@ void keyPressed() {
     spells = false;
     abilities= false;
   }
-  }
+}
 }
