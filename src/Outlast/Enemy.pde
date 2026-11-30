@@ -1,25 +1,26 @@
 // Aristotle Stokes
 class Enemy {
   // Member Variables
-  int defense, expReward, x, y, chosenMove;
+  int defense, magDef, expReward, x, y, chosenMove;
   float hp, maxHp;
   PImage e1;
   Move bite, scratch, punch, burn;
   Move[] moves;
 
   // Constructor
-  Enemy(int x, int y, int defense) {
+  Enemy(int x, int y, int defense, int magDef) {
     this.x = x;
     this.y = y;
     this.hp = 100;
     this.maxHp = 100;
     this.defense = defense;
+    this.magDef=magDef;
     this.expReward = expReward;
     e1 = loadImage("EnemyNo.1.png");
-    bite = new Move(0, 0, "Bite", "", "",true);
-    scratch = new Move(0, 0, "Scratch", "","", true);
-    punch = new Move(0, 0, "Punch", "","", true);
-    burn = new Move(0, 0, "Burn", "","", false);
+    bite = new Move(0, 0, "Bite", "", true);
+    scratch = new Move(0, 0, "Scratch", "", true);
+    punch = new Move(0, 0, "Punch", "", true);
+    burn = new Move(0, 0, "Burn", "", false);
 
     moves = new Move [] {bite, scratch, punch, burn};
   }
