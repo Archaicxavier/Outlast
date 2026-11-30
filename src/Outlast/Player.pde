@@ -2,7 +2,7 @@
 class Player {
   // Member variables
   int x, y;
-  int hp, maxHp, level, defence, mp, maxMp, attack;
+  int hp, maxHp, level, defence, mp, maxMp, attack, wisdom;
   char effect;
   PImage p1;
   ArrayList<String> moves;
@@ -17,6 +17,7 @@ class Player {
     mp=20;
     maxMp=20;
     attack=20;
+    wisdom=30;
     level = 1;
     defence = 5;
     effect = ' ';
