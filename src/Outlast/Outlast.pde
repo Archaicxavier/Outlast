@@ -128,7 +128,7 @@ void keyPressed() {
     abilities= false;
   }
   if (keyCode==ENTER && abilities==false && spells==false && arrowX==13 && arrowY==776) {
-    hola.hp=hola.hp-bonjour.attack -int(random(-4, 4))+hola.defense;
+    hola.hp=hola.hp-(bonjour.attack *(random(.9, 1.1)))+hola.defense;
     turn=false;
     arrowX=-50;
     arrowY=-50;
