@@ -2,7 +2,7 @@
 Move Attack, FlameSlash, RecklessHit, Burn, Freeze, Flood, Shock, Heal, Protect, Defend;
 Enemy hola;
 Player bonjour;
-boolean abilities, spells, turn, start;
+boolean abilities, spells, turn, start, fail;
 int arrowX, arrowY, Pmp;
 PImage arrow, bg1;
 void setup() {
@@ -24,6 +24,7 @@ void setup() {
   hola = new Enemy(1350, 100, 5, 15);
   turn=true;
   start=true;
+  fail=false;
 
   abilities=false;
   spells=false;
@@ -44,7 +45,7 @@ void draw() {
     image(arrow, arrowX, arrowY);
     arrowX=width/2-130;
     arrowY=height/2-13;
-  } else {
+  } else if(start==false && fail==false) {
     background(bg1);
     fill(10);
     Pmp=bonjour.mp;
@@ -95,19 +96,35 @@ void draw() {
         text("2/" +Pmp, 1010, 1005);
       }
     }
-    if (turn==false && frameCount==60) {
+    if (turn==false && frameCount==60 && hola.hp>=.9) {
       hola.attack();
       turn=true;
       arrowX=13;
       arrowY=776;
       abilities=false;
       spells=false;
+      bonjour.hp-=20;
       frameCount=0;
     }
     image(arrow, arrowX, arrowY);
 
     hola.display();
     bonjour.display();
+    if(bonjour.hp<=0) {
+    fail=true;
+  }
+  } else if (fail==true) {
+    background(#363636);
+    fill(0);
+    rect(width/2-100, height/2-37, 200, 75);
+    fill(255);
+    textSize(80);
+    text("YOU LOSE", width/2-130, 80);
+    textSize(40);
+    text("TRY AGAIN?", width/2-95, height/2+13);
+    image(arrow, arrowX, arrowY);
+    arrowX=width/2-130;
+    arrowY=height/2-13;
   }
 }
 void keyPressed() {
@@ -116,7 +133,7 @@ void keyPressed() {
     arrowX=13;
     arrowY=776;
     frameCount=0;
-  } else {
+  } else if (start==false && fail==false) {
     if (turn==true) {
       if (keyCode==ENTER && abilities==false && spells==false && arrowX==13 && arrowY==776) {
         hola.hp=hola.hp-(bonjour.attack *(random(.9, 1.1)))+hola.defense;
@@ -243,5 +260,14 @@ void keyPressed() {
         abilities= false;
       }
     }
+  }
+  if (fail==true && keyCode==ENTER) {
+    start=true;
+    fail=false;
+    arrowX=13;
+    arrowY=776;
+    bonjour.hp=bonjour.maxHp;
+    bonjour.mp=bonjour.maxMp;
+    hola.hp=hola.maxHp;
   }
 }
