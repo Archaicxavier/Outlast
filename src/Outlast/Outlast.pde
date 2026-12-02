@@ -33,7 +33,8 @@ void setup() {
 }
 
 void draw() {
-  if(start==true) {
+  //Xavier Probsaco - start method
+  if (start==true) {
     background(#363636);
     fill(0);
     rect(width/2-100, height/2-37, 200, 75);
@@ -44,190 +45,203 @@ void draw() {
     arrowX=width/2-130;
     arrowY=height/2-13;
   } else {
-  background(bg1);
-  fill(10);
-  Pmp=bonjour.mp;
-  stroke(255);
-  strokeWeight(4);
-  if (turn==true) {
-    rect(0, 726, 550, 300);
-    if (abilities == false && spells == false) {
-      Attack.display();
-      text("Abilities", 330, 800);
-      text("Spells", 50, 960);
-      Defend.display();
-    } else if (abilities == true && spells == false) {
-      FlameSlash.display();
-      RecklessHit.display();
-    } else if (abilities == false && spells == true) {
-      Burn.display();
-      Flood.display();
-      Shock.display();
-      Freeze.display();
-      Heal.display();
-      Protect.display();
-    }
+    background(bg1);
+    fill(10);
+    Pmp=bonjour.mp;
+    stroke(255);
+    strokeWeight(4);
+    if (turn==true) {
+      rect(0, 726, 550, 300);
+      if (abilities == false && spells == false) {
+        Attack.display();
+        text("Abilities", 330, 800);
+        text("Spells", 50, 960);
+        Defend.display();
+      } else if (abilities == true && spells == false) {
+        FlameSlash.display();
+        RecklessHit.display();
+      } else if (abilities == false && spells == true) {
+        Burn.display();
+        Flood.display();
+        Shock.display();
+        Freeze.display();
+        Heal.display();
+        Protect.display();
+      }
 
-    if (abilities == true && arrowX == 13 && arrowY == 776) {
-      FlameSlash.desc();
-      text("2/" +Pmp, 1010, 1005);
-    } else if (abilities == true && arrowX == 293 && arrowY == 776) {
-      RecklessHit.desc();
-      text("2/" +Pmp, 1010, 1005);
-    } else if (spells == true && arrowX == 293 && arrowY == 776) {
-      Freeze.desc();
-      text("2/" +Pmp, 1010, 1005);
-    } else if (spells == true && arrowX == 13 && arrowY == 776) {
-      Burn.desc();
-      text("2/" +Pmp, 1010, 1005);
-    } else if (spells == true && arrowX == 13 && arrowY == 856) {
-      Flood.desc();
-      text("2/" +Pmp, 1010, 1005);
-    } else if (spells == true && arrowX == 293 && arrowY == 856) {
-      Shock.desc();
-      text("2/" +Pmp, 1010, 1005);
-    } else if (spells == true && arrowX == 13 && arrowY == 936) {
-      Heal.desc();
-      text("2/" +Pmp, 1010, 1005);
-    } else if (spells == true && arrowX == 293 && arrowY == 936) {
-      Protect.desc();
-      text("2/" +Pmp, 1010, 1005);
+      if (abilities == true && arrowX == 13 && arrowY == 776) {
+        FlameSlash.desc();
+        text("2/" +Pmp, 1010, 1005);
+      } else if (abilities == true && arrowX == 293 && arrowY == 776) {
+        RecklessHit.desc();
+        text("2/" +Pmp, 1010, 1005);
+      } else if (spells == true && arrowX == 293 && arrowY == 776) {
+        Freeze.desc();
+        text("2/" +Pmp, 1010, 1005);
+      } else if (spells == true && arrowX == 13 && arrowY == 776) {
+        Burn.desc();
+        text("2/" +Pmp, 1010, 1005);
+      } else if (spells == true && arrowX == 13 && arrowY == 856) {
+        Flood.desc();
+        text("2/" +Pmp, 1010, 1005);
+      } else if (spells == true && arrowX == 293 && arrowY == 856) {
+        Shock.desc();
+        text("2/" +Pmp, 1010, 1005);
+      } else if (spells == true && arrowX == 13 && arrowY == 936) {
+        Heal.desc();
+        text("2/" +Pmp, 1010, 1005);
+      } else if (spells == true && arrowX == 293 && arrowY == 936) {
+        Protect.desc();
+        text("2/" +Pmp, 1010, 1005);
+      }
     }
-  } else if (turn==false) {
-    hola.attack();
-    turn=true;
-    arrowX=13;
-    arrowY=776;
-    abilities=false;
-    spells=false;
-  }
-  image(arrow, arrowX, arrowY);
+    if (turn==false && frameCount==60) {
+      hola.attack();
+      turn=true;
+      arrowX=13;
+      arrowY=776;
+      abilities=false;
+      spells=false;
+      frameCount=0;
+    }
+    image(arrow, arrowX, arrowY);
 
-  hola.display();
-  bonjour.display();
+    hola.display();
+    bonjour.display();
   }
 }
 void keyPressed() {
-  if(start==true && keyCode==ENTER) {
+  if (start==true && keyCode==ENTER) {
     start=false;
     arrowX=13;
     arrowY=776;
+    frameCount=0;
   } else {
-  if (turn==true) {
-    if (keyCode==ENTER && abilities==false && spells==false && arrowX==13 && arrowY==776) {
-      hola.hp=hola.hp-(bonjour.attack *(random(.9, 1.1)))+hola.defense;
-      turn=false;
-      arrowX=-50;
-      arrowY=-50;
+    if (turn==true) {
+      if (keyCode==ENTER && abilities==false && spells==false && arrowX==13 && arrowY==776) {
+        hola.hp=hola.hp-(bonjour.attack *(random(.9, 1.1)))+hola.defense;
+        turn=false;
+        arrowX=-50;
+        arrowY=-50;
+        frameCount=0;
+      }
+      if (keyCode==ENTER && abilities==false && spells==false && arrowX==293 && arrowY==936) {
+        bonjour.defence=bonjour.defence*3;
+        turn=false;
+        arrowX=-50;
+        arrowY=-50;
+        frameCount=0;
+      }
+      if (keyCode==ENTER && arrowX == 13 && arrowY == 776 && abilities == true) {
+        hola.hp=hola.hp-(bonjour.attack *(random(1.05, 1.2)))+hola.defense;
+        bonjour.mp-=2;
+        turn=false;
+        arrowX=-50;
+        arrowY=-50;
+        frameCount=0;
+      }
+      if (keyCode==ENTER && abilities == true && arrowX == 293 && arrowY == 776) {
+        hola.hp=hola.hp-(bonjour.attack *(random(1.5, 2)))+hola.defense;
+        bonjour.mp-=2;
+        bonjour.defence=0;
+        turn=false;
+        arrowX=-50;
+        arrowY=-50;
+        frameCount=0;
+      }
+      if (keyCode==ENTER && spells == true && arrowX == 293 && arrowY == 776) {
+        hola.hp=hola.hp-(bonjour.wisdom *(random(.95, 1.15)))+hola.magDef;
+        bonjour.mp-=2;
+        turn=false;
+        arrowX=-50;
+        arrowY=-50;
+        frameCount=0;
+      }
+      if (keyCode==ENTER && spells == true && arrowX == 13 && arrowY == 776) {
+        hola.hp=hola.hp-(bonjour.wisdom *(random(.95, 1.15)))+hola.magDef;
+        bonjour.mp-=2;
+        turn=false;
+        arrowX=-50;
+        arrowY=-50;
+        frameCount=0;
+      }
+      if (keyCode==ENTER && spells == true && arrowX == 13 && arrowY == 856) {
+        hola.hp=hola.hp-(bonjour.wisdom *(random(.95, 1.15)))+hola.magDef;
+        bonjour.mp-=2;
+        turn=false;
+        arrowX=-50;
+        arrowY=-50;
+        frameCount=0;
+      }
+      if (keyCode==ENTER && spells == true && arrowX == 293 && arrowY == 856) {
+        hola.hp=hola.hp-(bonjour.wisdom *(random(.95, 1.15)))+hola.magDef;
+        bonjour.mp-=2;
+        turn=false;
+        arrowX=-50;
+        arrowY=-50;
+        frameCount=0;
+      }
+      if (keyCode==ENTER && spells == true && arrowX == 13 && arrowY == 936) {
+        hola.hp=hola.hp-(bonjour.wisdom *(random(.95, 1.15)))+hola.magDef;
+        bonjour.mp-=2;
+        turn=false;
+        arrowX=-50;
+        arrowY=-50;
+        frameCount=0;
+      }
+      if (keyCode==ENTER && spells == true && arrowX == 293 && arrowY == 936) {
+        hola.hp=hola.hp-(bonjour.wisdom *(random(.95, 1.15)))+hola.magDef;
+        bonjour.mp-=1;
+        turn=false;
+        arrowX=-50;
+        arrowY=-50;
+        frameCount=0;
+      }
+      if (keyCode==LEFT && abilities==false && spells==false) {
+        arrowX=13;
+      } else if (keyCode==RIGHT && abilities==false && spells==false) {
+        arrowX=293;
+      } else if (keyCode==UP && abilities==false && spells==false) {
+        arrowY=776;
+      } else if (keyCode==DOWN && abilities==false && spells==false) {
+        arrowY=936;
+      }
+      if (keyCode==LEFT && abilities==true) {
+        arrowX=13;
+      }
+      if (keyCode==RIGHT && abilities==true) {
+        arrowX=293;
+      }
+      if (keyCode==UP && abilities==true && arrowY>776) {
+        arrowY=arrowY-80;
+      }
+      if (keyCode==DOWN && abilities==true && arrowY<936) {
+        arrowY=arrowY+80;
+      }
+      if (keyCode==LEFT && spells==true) {
+        arrowX=13;
+      }
+      if (keyCode==RIGHT && spells==true) {
+        arrowX=293;
+      }
+      if (keyCode==UP && spells==true && arrowY>776) {
+        arrowY=arrowY-80;
+      }
+      if (keyCode==DOWN && spells==true && arrowY<936) {
+        arrowY=arrowY+80;
+      }
+      if (keyCode==ENTER && arrowX==293 && arrowY==776 && spells==false && abilities==false) {
+        abilities = true;
+        arrowX=13;
+      }
+      if (keyCode==ENTER && arrowX==13 && arrowY==936 && spells==false && abilities==false) {
+        spells = true;
+        arrowY=776;
+      }
+      if (keyCode==BACKSPACE) {
+        spells = false;
+        abilities= false;
+      }
     }
-    if (keyCode==ENTER && abilities==false && spells==false && arrowX==293 && arrowY==936) {
-      bonjour.defence=bonjour.defence*3;
-      turn=false;
-      arrowX=-50;
-      arrowY=-50;
-    }
-    if (keyCode==ENTER && arrowX == 13 && arrowY == 776 && abilities == true) {
-      hola.hp=hola.hp-(bonjour.attack *(random(1.05, 1.2)))+hola.defense;
-      bonjour.mp-=2;
-      turn=false;
-      arrowX=-50;
-      arrowY=-50;
-    }
-    if (keyCode==ENTER && abilities == true && arrowX == 293 && arrowY == 776) {
-      hola.hp=hola.hp-(bonjour.attack *(random(1.5, 2)))+hola.defense;
-      bonjour.mp-=2;
-      bonjour.defence=0;
-      turn=false;
-      arrowX=-50;
-      arrowY=-50;
-    }
-    if (keyCode==ENTER && spells == true && arrowX == 293 && arrowY == 776) {
-      hola.hp=hola.hp-(bonjour.wisdom *(random(.95, 1.15)))+hola.magDef;
-      bonjour.mp-=2;
-      turn=false;
-      arrowX=-50;
-      arrowY=-50;
-    }
-    if (keyCode==ENTER && spells == true && arrowX == 13 && arrowY == 776) {
-      hola.hp=hola.hp-(bonjour.wisdom *(random(.95, 1.15)))+hola.magDef;
-      bonjour.mp-=2;
-      turn=false;
-      arrowX=-50;
-      arrowY=-50;
-    }
-    if (keyCode==ENTER && spells == true && arrowX == 13 && arrowY == 856) {
-      hola.hp=hola.hp-(bonjour.wisdom *(random(.95, 1.15)))+hola.magDef;
-      bonjour.mp-=2;
-      turn=false;
-      arrowX=-50;
-      arrowY=-50;
-    }
-    if (keyCode==ENTER && spells == true && arrowX == 293 && arrowY == 856) {
-      hola.hp=hola.hp-(bonjour.wisdom *(random(.95, 1.15)))+hola.magDef;
-      bonjour.mp-=2;
-      turn=false;
-      arrowX=-50;
-      arrowY=-50;
-    }
-    if (keyCode==ENTER && spells == true && arrowX == 13 && arrowY == 936) {
-      hola.hp=hola.hp-(bonjour.wisdom *(random(.95, 1.15)))+hola.magDef;
-      bonjour.mp-=2;
-      turn=false;
-      arrowX=-50;
-      arrowY=-50;
-    }
-    if (keyCode==ENTER && spells == true && arrowX == 293 && arrowY == 936) {
-      hola.hp=hola.hp-(bonjour.wisdom *(random(.95, 1.15)))+hola.magDef;
-      bonjour.mp-=1;
-      turn=false;
-      arrowX=-50;
-      arrowY=-50;
-    }
-    if (keyCode==LEFT && abilities==false && spells==false) {
-      arrowX=13;
-    } else if (keyCode==RIGHT && abilities==false && spells==false) {
-      arrowX=293;
-    } else if (keyCode==UP && abilities==false && spells==false) {
-      arrowY=776;
-    } else if (keyCode==DOWN && abilities==false && spells==false) {
-      arrowY=936;
-    }
-    if (keyCode==LEFT && abilities==true) {
-      arrowX=13;
-    }
-    if (keyCode==RIGHT && abilities==true) {
-      arrowX=293;
-    }
-    if (keyCode==UP && abilities==true && arrowY>776) {
-      arrowY=arrowY-80;
-    }
-    if (keyCode==DOWN && abilities==true && arrowY<936) {
-      arrowY=arrowY+80;
-    }
-    if (keyCode==LEFT && spells==true) {
-      arrowX=13;
-    }
-    if (keyCode==RIGHT && spells==true) {
-      arrowX=293;
-    }
-    if (keyCode==UP && spells==true && arrowY>776) {
-      arrowY=arrowY-80;
-    }
-    if (keyCode==DOWN && spells==true && arrowY<936) {
-      arrowY=arrowY+80;
-    }
-    if (keyCode==ENTER && arrowX==293 && arrowY==776 && spells==false && abilities==false) {
-      abilities = true;
-      arrowX=13;
-    }
-    if (keyCode==ENTER && arrowX==13 && arrowY==936 && spells==false && abilities==false) {
-      spells = true;
-      arrowY=776;
-    }
-    if (keyCode==BACKSPACE) {
-      spells = false;
-      abilities= false;
-    }
-  }
   }
 }
