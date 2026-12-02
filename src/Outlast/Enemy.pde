@@ -11,8 +11,8 @@ class Enemy {
   Enemy(int x, int y, int defense, int magDef) {
     this.x = x;
     this.y = y;
-    this.hp = 100;
-    this.maxHp = 100;
+    this.hp = 100.9;
+    this.maxHp = 100.9;
     this.defense = defense;
     this.magDef=magDef;
     this.expReward = expReward;
