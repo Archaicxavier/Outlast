@@ -113,7 +113,9 @@ void draw() {
     if(bonjour.hp<=0) {
     fail=true;
   }
-  } else if (fail==true) {
+  } 
+//Xavier Probasco - Fail Method
+else if (fail==true) {
     background(#363636);
     fill(0);
     rect(width/2-100, height/2-37, 200, 75);
