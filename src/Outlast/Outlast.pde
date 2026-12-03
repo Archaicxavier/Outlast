@@ -9,7 +9,7 @@ void setup() {
   size(1950, 1025);
   bg1 = loadImage("TestBg.png");
   bg1.resize(1950, 1025);
-  bonjour = new Player(50, 50);
+  bonjour = new Player(600, 500);
   Pmp=bonjour.mp;
   Attack= new Move(50, 800, "Attack", "", true);
   FlameSlash= new Move(50, 800, "Flame Slash", "Attack with your sword ablaze.", true);
@@ -21,7 +21,7 @@ void setup() {
   Heal= new Move(50, 960, "Heal", "Restore some health to yourself", false);
   Protect= new Move(330, 960, "Protect", "Create a barrier from thin air\n that increases your defense for\n 5 turns.", false);
   Defend = new Move(330, 960, "Defend", "", true);
-  hola = new Enemy(1350, 100, 5, 15);
+  hola = new Enemy(1350, 350, 5, 15);
   turn=true;
   start=true;
   fail=false;
