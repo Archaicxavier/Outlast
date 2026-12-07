@@ -44,6 +44,9 @@ void draw() {
   case 'g':
     drawGameOver();
     break;
+  case 'w':
+    drawWin();
+    break;
   }
 }
 
@@ -52,6 +55,21 @@ void draw() {
 void keyPressed() {
   if (key==' ' && screen=='s') {
     screen='p';
+  }
+
+  if (keyCode == ENTER && (screen == 'g' || screen == 'w')) {
+    bonjour.hp = bonjour.maxHp;
+    bonjour.mp = bonjour.maxMp;
+    hola.hp = hola.maxHp;
+
+    screen = 'p';
+    turn = true;
+    abilities = false;
+    spells = false;
+
+    arrowX = 13;
+    arrowY = 776;
+    frameCount = 0;
   }
 
   if (turn==true && screen=='p') {
@@ -180,11 +198,6 @@ void keyPressed() {
       abilities= false;
     }
   }
-  if (keyCode==ENTER && screen=='f') {
-    screen='p';
-    bonjour.hp=bonjour.maxHp;
-    bonjour.mp=bonjour.maxMp;
-  }
 }
 
 
@@ -267,7 +280,10 @@ void drawPlay() {
     bonjour.hp=bonjour.maxHp;
   }
   if (bonjour.hp<=0) {
-    screen='f';
+    screen='g';
+  }
+  if (hola.hp<=0) {
+    screen='w';
   }
 }
 
@@ -282,6 +298,22 @@ void drawGameOver() {
   text("YOU LOSE", width/2-130, 80);
   textSize(40);
   text("TRY AGAIN?", width/2-95, height/2+13);
+  image(arrow, arrowX, arrowY);
+  arrowX=width/2-130;
+  arrowY=height/2-13;
+}
+
+//Win Method || Aristotle Stokes
+
+void drawWin() {
+  background(0);
+  fill(0);
+  rect(width/2-100, height/2-37, 200, 75);
+  fill(255);
+  textSize(80);
+  text("YOU WIN", width/2-130, 80);
+  textSize(40);
+  text("Play Again?", width/2-95, height/2+13);
   image(arrow, arrowX, arrowY);
   arrowX=width/2-130;
   arrowY=height/2-13;
