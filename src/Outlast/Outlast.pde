@@ -3,7 +3,7 @@ Move Attack, FlameSlash, RecklessHit, Burn, Freeze, Flood, Shock, Heal, Protect,
 Enemy hola;
 Player bonjour;
 boolean abilities, spells, turn;
-int arrowX, arrowY, Pmp;
+int arrowX, arrowY, Pmp, def, turns;
 PImage arrow, bg1;
 char screen;
 void setup() {
