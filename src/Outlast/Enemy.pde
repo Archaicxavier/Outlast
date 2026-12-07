@@ -1,8 +1,9 @@
 // Aristotle Stokes
 class Enemy {
   // Member Variables
-  int defense, magDef, expReward, x, y, chosenMove;
+  int defense, magDef, expReward, x, y, chosenMove,damage, attackTextTime, attackTextDuration;
   float hp, maxHp;
+  String attackText = "";
   PImage e1;
   Move bite, scratch, punch, burn;
   Move[] moves;
@@ -16,6 +17,8 @@ class Enemy {
     this.defense = defense;
     this.magDef=magDef;
     this.expReward = expReward;
+    this.damage = damage;
+    attackTextDuration = 1000;
     e1 = loadImage("EnemyNo.1.png");
     bite = new Move(0, 0, "Bite", "", true);
     scratch = new Move(0, 0, "Scratch", "", true);
@@ -53,26 +56,37 @@ class Enemy {
       return;
     }
     chooseMove();
+    attackTextTime = millis();
     switch (chosenMove) {
     case 0:
       println("Enemy used Bite!");
-      // Bite's effects go here
+      damage = 20;
+      attackText = "Enemy Used Bite!";
       break;
 
     case 1:
       println("Enemy used Scratch!");
-      // Scratch's effects go here
+      damage = 15;
+      attackText = "Enemy Used Scratch!";
       break;
 
     case 2:
       println("Enemy used Punch!");
-      // Punch's effects go here
+      attackText = "Enemy Used Punch!";
       break;
 
     case 3:
       println("Enemy used Burn!");
-      // Burn's effects go here
+      attackText = "Enemy Used Burn!";
       break;
+    }
+  }
+  
+  void displayAttackText() {
+    if (millis() - attackTextTime < attackTextDuration) {
+      fill(255);
+      textSize(40);
+      text(attackText,1500,200);
     }
   }
 }
