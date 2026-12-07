@@ -57,21 +57,6 @@ void keyPressed() {
     screen='p';
   }
 
-  if (keyCode == ENTER && (screen == 'g' || screen == 'w')) {
-    bonjour.hp = bonjour.maxHp;
-    bonjour.mp = bonjour.maxMp;
-    hola.hp = hola.maxHp;
-
-    screen = 'p';
-    turn = true;
-    abilities = false;
-    spells = false;
-
-    arrowX = 13;
-    arrowY = 776;
-    frameCount = 0;
-  }
-
   if (turn==true && screen=='p') {
     if (keyCode==ENTER && abilities==false && spells==false && arrowX==13 && arrowY==776 && screen=='p') {
       hola.hp=hola.hp-(bonjour.attack *(random(.9, 1.1)))+hola.defense;
@@ -81,7 +66,7 @@ void keyPressed() {
       frameCount=0;
     }
     if (keyCode==ENTER && abilities==false && spells==false && arrowX==293 && arrowY==936 && screen=='p') {
-      bonjour.defence=bonjour.defence*3;
+      def=bonjour.defence*3;
       turn=false;
       arrowX=-50;
       arrowY=-50;
@@ -145,7 +130,7 @@ void keyPressed() {
       frameCount=0;
     }
     if (keyCode==ENTER && spells == true && arrowX == 293 && arrowY == 936 && screen=='p') {
-      hola.hp=hola.hp-(bonjour.wisdom *(random(.95, 1.15)))+hola.magDef;
+      def=bonjour.defence*2;
       bonjour.mp-=1;
       turn=false;
       arrowX=-50;
@@ -197,6 +182,11 @@ void keyPressed() {
       spells = false;
       abilities= false;
     }
+  }
+  if (keyCode==ENTER && screen=='f') {
+    screen='p';
+    bonjour.hp=bonjour.maxHp;
+    bonjour.mp=bonjour.maxMp;
   }
 }
 
@@ -259,6 +249,14 @@ void drawPlay() {
       text("2/" +Pmp, 400, 680);
     }
   }
+  if (turns>=1 && def>=bonjour.defence*3) {
+    def=bonjour.defence;
+    turns=0;
+  }
+  if (turns>=5 && def>=bonjour.defence*2) {
+    def=bonjour.defence;
+    turns=0;
+  }
   if (turn==false && frameCount==60 && hola.hp>=.9) {
     hola.attack();
     turn=true;
@@ -266,8 +264,9 @@ void drawPlay() {
     arrowY=776;
     abilities=false;
     spells=false;
-    bonjour.hp-=20;
+    bonjour.hp=bonjour.hp-(20/bonjour.defence);
     frameCount=0;
+    turns+=1;
   }
   if (hola.hp<=.9) {
     hola.hp=0;
@@ -280,10 +279,7 @@ void drawPlay() {
     bonjour.hp=bonjour.maxHp;
   }
   if (bonjour.hp<=0) {
-    screen='g';
-  }
-  if (hola.hp<=0) {
-    screen='w';
+    screen='f';
   }
 }
 
