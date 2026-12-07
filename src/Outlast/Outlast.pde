@@ -257,6 +257,7 @@ void drawPlay() {
     image(arrow, arrowX, arrowY);
 
     hola.display();
+    hola.displayAttackText();
     bonjour.display();
     if (bonjour.hp<=0) {
       screen='f';
