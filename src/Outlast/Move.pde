@@ -1,5 +1,6 @@
 //Xavier Probasco
 class Move {
+class Move {
   //member variables
   int x, y, dam, acc, MPCost;
   char type;
@@ -30,8 +31,8 @@ class Move {
     stroke(255);
     strokeWeight(4);
     fill(10);
-    rect(600, 726, 500, 300);
+    rect(0, 406, 500, 300);
     fill(200, 20, 150);
-    text(desc, 620, 780);
+    text(desc, 20, 460);
   }
 }
