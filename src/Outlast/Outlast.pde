@@ -118,7 +118,7 @@ void keyPressed() {
       frameCount=0;
     }
     if (keyCode==ENTER && spells == true && arrowX == 13 && arrowY == 936 && screen=='p') {
-      hola.hp=hola.hp-(bonjour.wisdom *(random(.95, 1.15)))+hola.magDef;
+      bonjour.hp+=bonjour.wisdom+int(random(-3, 3));
       bonjour.mp-=2;
       turn=false;
       arrowX=-50;
@@ -260,6 +260,9 @@ void drawPlay() {
 
     hola.display();
     bonjour.display();
+    if (bonjour.hp>bonjour.maxHp) {
+      bonjour.hp=bonjour.maxHp;
+    }
     if (bonjour.hp<=0) {
       screen='f';
     }
@@ -280,4 +283,3 @@ void drawGameOver() {
     arrowX=width/2-130;
     arrowY=height/2-13;
   }
-  
