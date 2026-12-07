@@ -1,6 +1,5 @@
 //Xavier Probasco
 class Move {
-class Move {
   //member variables
   int x, y, dam, acc, MPCost;
   char type;
