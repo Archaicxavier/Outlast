@@ -1,8 +1,7 @@
-//Xavier Probasco || Outlast || 11/1
 Move Attack, FlameSlash, RecklessHit, Burn, Freeze, Flood, Shock, Heal, Protect, Defend;
 Enemy hola;
 Player bonjour;
-boolean abilities, spells, turn, start, fail;
+boolean abilities, spells, turn;
 int arrowX, arrowY, Pmp;
 PImage arrow, bg1;
 char screen;
@@ -23,9 +22,7 @@ void setup() {
   Protect= new Move(330, 960, "Protect", "Create a barrier from thin air\n that increases your defense for\n 5 turns.", false);
   Defend = new Move(330, 960, "Defend", "", true);
   hola = new Enemy(1350, 350, 5, 15);
-  turn=false;
-  start=true;
-  fail=false;
+  turn=true;
   screen='s';
 
   abilities=false;
@@ -49,15 +46,13 @@ void draw() {
   }
 }
 
-  //Xavier Probasco - Fail Method
 
 
 void keyPressed() {
-  if (keyCode==ENTER && screen=='s') {
+  if (key==' ' && screen=='s') {
     screen='p';
-    turn=true;
-    frameCount=0;
   }
+
   if (turn==true && screen=='p') {
     if (keyCode==ENTER && abilities==false && spells==false && arrowX==13 && arrowY==776 && screen=='p') {
       hola.hp=hola.hp-(bonjour.attack *(random(.9, 1.1)))+hola.defense;
@@ -184,13 +179,20 @@ void keyPressed() {
       abilities= false;
     }
   }
+  if (keyCode==ENTER && screen=='f') {
+    screen='p';
+    bonjour.hp=bonjour.maxHp;
+    bonjour.mp=bonjour.maxMp;
+  }
 }
+
 
 void drawStart() {
   background(0);
   fill(255);
   textSize(40);
-  text("PRESS ENTER TO BEGIN", width/2-170, height/2);
+  text("PRESS SPACE TO BEGIN", width/2-170, height/2);
+  
 }
 
 void drawPlay() {
@@ -220,28 +222,28 @@ void drawPlay() {
 
       if (abilities == true && arrowX == 13 && arrowY == 776) {
         FlameSlash.desc();
-        text("2/" +Pmp, 1010, 1005);
+        text("2/" +Pmp, 400, 680);
       } else if (abilities == true && arrowX == 293 && arrowY == 776) {
         RecklessHit.desc();
-        text("2/" +Pmp, 1010, 1005);
+        text("2/" +Pmp, 400, 680);
       } else if (spells == true && arrowX == 293 && arrowY == 776) {
         Freeze.desc();
-        text("2/" +Pmp, 1010, 1005);
+        text("2/" +Pmp, 400, 680);
       } else if (spells == true && arrowX == 13 && arrowY == 776) {
         Burn.desc();
-        text("2/" +Pmp, 1010, 1005);
+        text("2/" +Pmp, 400, 680);
       } else if (spells == true && arrowX == 13 && arrowY == 856) {
         Flood.desc();
-        text("2/" +Pmp, 1010, 1005);
+        text("2/" +Pmp, 400, 680 );
       } else if (spells == true && arrowX == 293 && arrowY == 856) {
         Shock.desc();
-        text("2/" +Pmp, 1010, 1005);
+        text("2/" +Pmp, 400, 680);
       } else if (spells == true && arrowX == 13 && arrowY == 936) {
         Heal.desc();
-        text("2/" +Pmp, 1010, 1005);
+        text("2/" +Pmp, 400, 680);
       } else if (spells == true && arrowX == 293 && arrowY == 936) {
         Protect.desc();
-        text("2/" +Pmp, 1010, 1005);
+        text("2/" +Pmp, 400, 680);
       }
     }
     if (turn==false && frameCount==60 && hola.hp>=.9) {
@@ -257,7 +259,6 @@ void drawPlay() {
     image(arrow, arrowX, arrowY);
 
     hola.display();
-    hola.displayAttackText();
     bonjour.display();
     if (bonjour.hp<=0) {
       screen='f';
@@ -279,4 +280,4 @@ void drawGameOver() {
     arrowX=width/2-130;
     arrowY=height/2-13;
   }
-
+  
