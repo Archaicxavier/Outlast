@@ -12,7 +12,7 @@ class Player {
   Player(int x, int y) {
     this.x = x;
     this.y = y;
-    hp = 100;
+    hp = 150;
     maxHp = 150;
     mp=20;
     maxMp=20;
