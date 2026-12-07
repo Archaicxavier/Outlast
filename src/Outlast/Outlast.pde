@@ -264,7 +264,7 @@ void drawPlay() {
     arrowY=776;
     abilities=false;
     spells=false;
-    bonjour.hp=bonjour.hp-(20/bonjour.defence);
+    bonjour.hp=bonjour.hp-(20-bonjour.defence);
     frameCount=0;
     turns+=1;
   }
