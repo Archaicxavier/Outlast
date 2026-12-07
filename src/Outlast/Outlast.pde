@@ -281,6 +281,8 @@ void drawPlay() {
   if (bonjour.hp<=0) {
     screen='f';
   }
+if (hola.hp==0)
+screen='w';
 }
 
 
