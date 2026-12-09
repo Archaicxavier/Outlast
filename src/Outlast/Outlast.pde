@@ -1,9 +1,11 @@
 //Xavier Probasco || Outlast || 11/6/26
 Move Attack, FlameSlash, RecklessHit, Burn, Freeze, Flood, Shock, Heal, Protect, Defend;
+Enemy[] enemies;
+Enemy currentEnemy;
 Enemy hola;
 Player bonjour;
 boolean abilities, spells, turn;
-int arrowX, arrowY, Pmp, def, turns;
+int arrowX, arrowY, Pmp, def, turns,currentFight;
 PImage arrow, bg1,StartTestBg1;
 char screen;
 void setup() {
@@ -24,7 +26,11 @@ void setup() {
   Heal= new Move(50, 960, "Heal", "Restore some health to yourself", false);
   Protect= new Move(330, 960, "Protect", "Create a barrier from thin air\n that increases your defense for\n 5 turns.", false);
   Defend = new Move(330, 960, "Defend", "", true);
-  hola = new Enemy(1350, 350, 5, 15, 2.5, .85, 1, .7);
+  enemies = new Enemy[1];
+  enemies[0] = new Enemy(1350, 350, 5, 15, 2, .9, 1, .75, "Dragon");
+  currentFight = 0;
+  currentEnemy = enemies[currentFight];
+  hola = currentEnemy;
   turn=true;
   screen='s';
 
@@ -308,7 +314,22 @@ void drawPlay() {
     screen='w';
 }
 
+void nextFight() {
+  currentFight += 1;
 
+  if (currentFight < enemies.length) {
+    currentEnemy=enemies[currentFight];
+    hola = currentEnemy;
+    turn = true;
+    abilities = false;
+    spells = false;
+    arrowX = 13;
+    arrowY = 776;
+    frameCount = 0;
+  } else {
+    screen = 'w';
+  }
+}
 
 void drawGameOver() {
   background(#363636); // end screen background
