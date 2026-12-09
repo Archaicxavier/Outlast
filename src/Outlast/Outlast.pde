@@ -183,7 +183,12 @@ void keyPressed() {
       abilities= false;
     }
   }
-  if (keyCode==ENTER && screen=='f') {
+  if (keyCode==ENTER && screen=='g') {
+    screen='p';
+    bonjour.hp=bonjour.maxHp;
+    bonjour.mp=bonjour.maxMp;
+  }
+  if (keyCode==ENTER && screen=='w') {
     screen='p';
     bonjour.hp=bonjour.maxHp;
     bonjour.mp=bonjour.maxMp;
@@ -279,7 +284,7 @@ void drawPlay() {
     bonjour.hp=bonjour.maxHp;
   }
   if (bonjour.hp<=0) {
-    screen='f';
+    screen='g';
   }
 if (hola.hp==0)
 screen='w';
