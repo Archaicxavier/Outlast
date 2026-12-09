@@ -183,15 +183,19 @@ void keyPressed() {
       abilities= false;
     }
   }
-  if (keyCode==ENTER && screen=='g') {
-    screen='p';
-    bonjour.hp=bonjour.maxHp;
-    bonjour.mp=bonjour.maxMp;
-  }
-  if (keyCode==ENTER && screen=='w') {
-    screen='p';
-    bonjour.hp=bonjour.maxHp;
-    bonjour.mp=bonjour.maxMp;
+  if (keyCode == ENTER && (screen == 'g' || screen == 'w')) {
+    bonjour.hp = bonjour.maxHp;
+    bonjour.mp = bonjour.maxMp;
+    hola.hp = hola.maxHp;
+
+    screen = 'p';
+    turn = true;
+    abilities = false;
+    spells = false;
+
+    arrowX = 13;
+    arrowY = 776;
+    frameCount = 0;
   }
 }
 
