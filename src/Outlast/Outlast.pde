@@ -22,7 +22,7 @@ void setup() {
   Heal= new Move(50, 960, "Heal", "Restore some health to yourself", false);
   Protect= new Move(330, 960, "Protect", "Create a barrier from thin air\n that increases your defense for\n 5 turns.", false);
   Defend = new Move(330, 960, "Defend", "", true);
-  hola = new Enemy(1350, 350, 5, 15, 2, .9, 1, .75);
+  hola = new Enemy(1350, 350, 5, 15, 2.5, .85, 1, .7);
   turn=true;
   screen='s';
 
