@@ -213,7 +213,7 @@ void keyPressed() {
 
 
 void drawStart() {
-  background(0);
+  background(StartTestBg1);
   fill(255);
   textSize(40);
   text("PRESS SPACE TO BEGIN", width/2-170, height/2);
