@@ -4,12 +4,12 @@ Enemy hola;
 Player bonjour;
 boolean abilities, spells, turn;
 int arrowX, arrowY, Pmp, def, turns;
-PImage arrow, bg1;
+PImage arrow, bg1.StartTestbg1;
 char screen;
 void setup() {
   size(1950, 1025);
   bg1 = loadImage("TestBg.png");
-  StatTestBg1 = loadImage("StartTestBg1.png");
+  StartTestBg1 = loadImage("StartTestBg1.png");
   bg1.resize(1950, 1025);
   StartTestBg1.resize(1950, 1025);
   bonjour = new Player(600, 500);
