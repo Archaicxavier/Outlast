@@ -4,7 +4,7 @@ Enemy hola;
 Player bonjour;
 boolean abilities, spells, turn;
 int arrowX, arrowY, Pmp, def, turns;
-PImage arrow, bg1.StartTestbg1;
+PImage arrow, bg1,StartTestBg1;
 char screen;
 void setup() {
   size(1950, 1025);
