@@ -9,7 +9,9 @@ char screen;
 void setup() {
   size(1950, 1025);
   bg1 = loadImage("TestBg.png");
+  StatTestBg1 = loadImage("StartTestBg1.png");
   bg1.resize(1950, 1025);
+  StartTestBg1.resize(1950, 1025);
   bonjour = new Player(600, 500);
   Pmp=bonjour.mp;
   Attack= new Move(50, 800, "Attack", "", true);
@@ -201,7 +203,7 @@ void keyPressed() {
 
 
 void drawStart() {
-  background(0);
+  background(StartTestBg1);  // Start Screen Background 
   fill(255);
   textSize(40);
   text("PRESS SPACE TO BEGIN", width/2-170, height/2);
@@ -297,7 +299,7 @@ screen='w';
 
 
 void drawGameOver() {
-  background(#363636);
+  background(#363636); // end screen background
   fill(0);
   rect(width/2-100, height/2-37, 200, 75);
   fill(255);
