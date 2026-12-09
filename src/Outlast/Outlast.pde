@@ -22,7 +22,7 @@ void setup() {
   Heal= new Move(50, 960, "Heal", "Restore some health to yourself", false);
   Protect= new Move(330, 960, "Protect", "Create a barrier from thin air\n that increases your defense for\n 5 turns.", false);
   Defend = new Move(330, 960, "Defend", "", true);
-  hola = new Enemy(1350, 350, 5, 15);
+  hola = new Enemy(1350, 350, 5, 15, 2, .9, 1, .75);
   turn=true;
   screen='s';
 
@@ -73,7 +73,7 @@ void keyPressed() {
       frameCount=0;
     }
     if (keyCode==ENTER && arrowX == 13 && arrowY == 776 && abilities == true && screen=='p') {
-      hola.hp=hola.hp-(bonjour.attack *(random(1.05, 1.2)))+hola.defense;
+      hola.hp=hola.hp-((bonjour.attack *(random(1.05, 1.2)))+hola.defense)/hola.firedef;
       bonjour.mp-=2;
       turn=false;
       arrowX=-50;
@@ -90,7 +90,7 @@ void keyPressed() {
       frameCount=0;
     }
     if (keyCode==ENTER && spells == true && arrowX == 293 && arrowY == 776 && screen=='p') {
-      hola.hp=hola.hp-(bonjour.wisdom *(random(.95, 1.15)))+hola.magDef;
+      hola.hp=hola.hp-((bonjour.wisdom *(random(.95, 1.15)))+hola.magDef)/hola.firedef;
       bonjour.mp-=2;
       turn=false;
       arrowX=-50;
@@ -98,7 +98,7 @@ void keyPressed() {
       frameCount=0;
     }
     if (keyCode==ENTER && spells == true && arrowX == 13 && arrowY == 776 && screen=='p') {
-      hola.hp=hola.hp-(bonjour.wisdom *(random(.95, 1.15)))+hola.magDef;
+      hola.hp=hola.hp-((bonjour.wisdom *(random(.95, 1.15)))+hola.magDef)/hola.icedef;
       bonjour.mp-=2;
       turn=false;
       arrowX=-50;
@@ -106,7 +106,7 @@ void keyPressed() {
       frameCount=0;
     }
     if (keyCode==ENTER && spells == true && arrowX == 13 && arrowY == 856 && screen=='p') {
-      hola.hp=hola.hp-(bonjour.wisdom *(random(.95, 1.15)))+hola.magDef;
+      hola.hp=hola.hp-((bonjour.wisdom *(random(.95, 1.15)))+hola.magDef)/hola.lightningdef;
       bonjour.mp-=2;
       turn=false;
       arrowX=-50;
@@ -114,7 +114,7 @@ void keyPressed() {
       frameCount=0;
     }
     if (keyCode==ENTER && spells == true && arrowX == 293 && arrowY == 856 && screen=='p') {
-      hola.hp=hola.hp-(bonjour.wisdom *(random(.95, 1.15)))+hola.magDef;
+      hola.hp=hola.hp-((bonjour.wisdom *(random(.95, 1.15)))+hola.magDef)/hola.waterdef;
       bonjour.mp-=2;
       turn=false;
       arrowX=-50;
