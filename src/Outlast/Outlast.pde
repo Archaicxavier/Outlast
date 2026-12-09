@@ -66,6 +66,7 @@ void keyPressed() {
       arrowX=-50;
       arrowY=-50;
       frameCount=0;
+      turns+=1;
     }
     if (keyCode==ENTER && abilities==false && spells==false && arrowX==293 && arrowY==936 && screen=='p') {
       def=bonjour.defence*3;
@@ -73,6 +74,7 @@ void keyPressed() {
       arrowX=-50;
       arrowY=-50;
       frameCount=0;
+      turns=1;
     }
     if (keyCode==ENTER && arrowX == 13 && arrowY == 776 && abilities == true && screen=='p') {
       hola.hp=hola.hp-((bonjour.attack *(random(1.05, 1.2)))+hola.defense)/hola.firedef;
@@ -81,6 +83,7 @@ void keyPressed() {
       arrowX=-50;
       arrowY=-50;
       frameCount=0;
+      turns+=1;
     }
     if (keyCode==ENTER && abilities == true && arrowX == 293 && arrowY == 776 && screen=='p') {
       hola.hp=hola.hp-(bonjour.attack *(random(1.5, 2)))+hola.defense;
@@ -90,46 +93,52 @@ void keyPressed() {
       arrowX=-50;
       arrowY=-50;
       frameCount=0;
+      turns+=1;
     }
     if (keyCode==ENTER && spells == true && arrowX == 293 && arrowY == 776 && screen=='p') {
-      hola.hp=hola.hp-((bonjour.wisdom *(random(.95, 1.15)))+hola.magDef)/hola.firedef;
+      hola.hp=hola.hp-(((bonjour.wisdom *(random(.95, 1.15)))+hola.magDef)/hola.firedef);
       bonjour.mp-=2;
       turn=false;
       arrowX=-50;
       arrowY=-50;
       frameCount=0;
+      turns+=1;
     }
     if (keyCode==ENTER && spells == true && arrowX == 13 && arrowY == 776 && screen=='p') {
-      hola.hp=hola.hp-((bonjour.wisdom *(random(.95, 1.15)))+hola.magDef)/hola.icedef;
+      hola.hp=hola.hp-(((bonjour.wisdom *(random(.95, 1.15)))+hola.magDef)/hola.icedef);
       bonjour.mp-=2;
       turn=false;
       arrowX=-50;
       arrowY=-50;
       frameCount=0;
+      turns+=1;
     }
     if (keyCode==ENTER && spells == true && arrowX == 13 && arrowY == 856 && screen=='p') {
-      hola.hp=hola.hp-((bonjour.wisdom *(random(.95, 1.15)))+hola.magDef)/hola.lightningdef;
+      hola.hp=hola.hp-(((bonjour.wisdom *(random(.95, 1.15)))+hola.magDef)/hola.lightningdef);
       bonjour.mp-=2;
       turn=false;
       arrowX=-50;
       arrowY=-50;
       frameCount=0;
+      turns+=1;
     }
     if (keyCode==ENTER && spells == true && arrowX == 293 && arrowY == 856 && screen=='p') {
-      hola.hp=hola.hp-((bonjour.wisdom *(random(.95, 1.15)))+hola.magDef)/hola.waterdef;
+      hola.hp=hola.hp-(((bonjour.wisdom *(random(.95, 1.15)))+hola.magDef)/hola.waterdef);
       bonjour.mp-=2;
       turn=false;
       arrowX=-50;
       arrowY=-50;
       frameCount=0;
+      turns+=1;
     }
     if (keyCode==ENTER && spells == true && arrowX == 13 && arrowY == 936 && screen=='p') {
-      bonjour.hp+=bonjour.wisdom+int(random(-3, 3));
+      bonjour.hp+=bonjour.wisdom+((random(.01, .05))*bonjour.maxHp);
       bonjour.mp-=2;
       turn=false;
       arrowX=-50;
       arrowY=-50;
       frameCount=0;
+      turns+=1;
     }
     if (keyCode==ENTER && spells == true && arrowX == 293 && arrowY == 936 && screen=='p') {
       def=bonjour.defence*2;
@@ -138,6 +147,7 @@ void keyPressed() {
       arrowX=-50;
       arrowY=-50;
       frameCount=0;
+      turns=1;
     }
     if (keyCode==LEFT && abilities==false && spells==false && screen=='p') {
       arrowX=13;
@@ -203,7 +213,7 @@ void keyPressed() {
 
 
 void drawStart() {
-  background(StartTestBg1);  // Start Screen Background 
+  background(0);
   fill(255);
   textSize(40);
   text("PRESS SPACE TO BEGIN", width/2-170, height/2);
@@ -260,13 +270,16 @@ void drawPlay() {
       text("2/" +Pmp, 400, 680);
     }
   }
-  if (turns>=1 && def>=bonjour.defence*3) {
+
+  if (turns>=6 && def==bonjour.defence*2) {
     def=bonjour.defence;
     turns=0;
+  } else if (turns>=2 && def==bonjour.defence*3) {
+    def=bonjour.defence;
+    turns-=2;
   }
-  if (turns>=5 && def>=bonjour.defence*2) {
-    def=bonjour.defence;
-    turns=0;
+  if (def>=20) {
+    def=20;
   }
   if (turn==false && frameCount==60 && hola.hp>=.9) {
     hola.attack();
@@ -275,9 +288,8 @@ void drawPlay() {
     arrowY=776;
     abilities=false;
     spells=false;
-    bonjour.hp=bonjour.hp-(20-bonjour.defence);
+    bonjour.hp=(bonjour.hp-20)+def;
     frameCount=0;
-    turns+=1;
   }
   if (hola.hp<=.9) {
     hola.hp=0;
@@ -292,8 +304,8 @@ void drawPlay() {
   if (bonjour.hp<=0) {
     screen='g';
   }
-if (hola.hp==0)
-screen='w';
+  if (hola.hp==0)
+    screen='w';
 }
 
 
