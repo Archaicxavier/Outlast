@@ -26,8 +26,10 @@ void setup() {
   Heal= new Move(50, 960, "Heal", "Restore some health to yourself", false);
   Protect= new Move(330, 960, "Protect", "Create a barrier from thin air\n that increases your defense for\n 5 turns.", false);
   Defend = new Move(330, 960, "Defend", "", true);
-  enemies = new Enemy[1];
-  enemies[0] = new Enemy(1350, 350, 5, 15, 2, .9, 1, .75, "Dragon");
+  enemies = new Enemy[3];
+  enemies[0] = new Enemy(1350, 350, 5, 15, 2, .9, 1, .75, "Dragon","EnemyNo.1.png");
+  enemies[1] = new Enemy(1350, 400, 10, 20, .9, 2, 3, 4, "Cobra", "EnemyNo.2.png");
+  enemies[2] = new Enemy(1350, 450, 20, 30, .75, .1, 9, .75, "Giant Spider","EnemyNo.3.png");
   currentFight = 0;
   currentEnemy = enemies[currentFight];
   hola = currentEnemy;
@@ -53,7 +55,7 @@ void draw() {
     drawGameOver();
     break;
   case 'w':
-    drawWin();
+    nextFight();
     break;
   }
 }
@@ -326,6 +328,7 @@ void nextFight() {
     arrowX = 13;
     arrowY = 776;
     frameCount = 0;
+    screen = 'p';
   } else {
     screen = 'w';
   }
