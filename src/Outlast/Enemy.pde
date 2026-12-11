@@ -3,13 +3,13 @@ class Enemy {
   // Member Variables
   int defense, magDef, expReward, x, y, chosenMove,damage, attackTextTime, attackTextDuration;
   float hp, maxHp, firedef, waterdef, lightningdef, icedef;
-  String attackText = "";
+  String attackText = "",name;
   PImage e1;
   Move bite, scratch, punch, burn;
   Move[] moves;
 
   // Constructor
-  Enemy(int x, int y, int defense, int magDef, float firedef, float waterdef, float lightningdef, float icedef) {
+  Enemy(int x, int y, int defense, int magDef, float firedef, float waterdef, float lightningdef, float icedef, String name) {
     this.x = x;
     this.y = y;
     this.hp = 100.9;
@@ -22,6 +22,7 @@ class Enemy {
     this.icedef=icedef;
     this.expReward = expReward;
     this.damage = damage;
+    this.name = name;
     attackTextDuration = 1000;
     e1 = loadImage("EnemyNo.1.png");
     bite = new Move(0, 0, "Bite", "", true);
