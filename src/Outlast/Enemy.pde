@@ -21,7 +21,7 @@ class Enemy {
     this.lightningdef=lightningdef;
     this.icedef=icedef;
     this.expReward = expReward;
-    this.damage = damage;
+    this.damage = 0;
     this.name = name;
     attackTextDuration = 1000;
     enemyImage = loadImage(imageName);
@@ -65,23 +65,25 @@ class Enemy {
     switch (chosenMove) {
     case 0:
       println("Enemy used Bite!");
-      damage = 20;
+      damage = 35;
       attackText = "Enemy Used Bite!";
       break;
 
     case 1:
       println("Enemy used Scratch!");
-      damage = 15;
+      damage = 25;
       attackText = "Enemy Used Scratch!";
       break;
 
     case 2:
       println("Enemy used Punch!");
+      damage=35;
       attackText = "Enemy Used Punch!";
       break;
 
     case 3:
       println("Enemy used Burn!");
+      damage=25;
       attackText = "Enemy Used Burn!";
       break;
     }
