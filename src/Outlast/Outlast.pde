@@ -1,5 +1,5 @@
 //Xavier Probasco || Outlast || 11/6/26
-Move Attack, FlameSlash, RecklessHit, Burn, Freeze, Flood, Shock, Heal, Protect, Defend;
+Move[] moves;
 Enemy[] enemies;
 Enemy currentEnemy;
 Enemy hola;
@@ -16,16 +16,17 @@ void setup() {
   StartTestBg1.resize(1950, 1025);
   bonjour = new Player(600, 500);
   Pmp=bonjour.mp;
-  Attack= new Move(50, 800, "Attack", "", true);
-  FlameSlash= new Move(50, 800, "Flame Slash", "Attack with your sword ablaze.", true);
-  RecklessHit= new Move(330, 800, "Reckless Hit", "Abandon all semblance of\n defence in favor of a stronger\n attack.", true);
-  Burn= new Move(50, 800, "Burn", "Scorch an enemy with blazing\n fire.", false);
-  Freeze= new Move(330, 800, "Freeze", "Freeze an enemy in solid ice\n before shattering it.", false);
-  Flood= new Move(50, 880, "Shock", "Strike an enemy with a bolt \nfrom the heavens above.", false);
-  Shock= new Move(330, 880, "Flood", "Drown all enemies out with a\n flood", false);
-  Heal= new Move(50, 960, "Heal", "Restore some health to yourself", false);
-  Protect= new Move(330, 960, "Protect", "Create a barrier from thin air\n that increases your defense for\n 5 turns.", false);
-  Defend = new Move(330, 960, "Defend", "", true);
+  moves= new Move[10];
+  moves[0]= new Move(50, 800, "Attack", "", true);
+  moves[2]= new Move(50, 800, "Flame Slash", "Attack with your sword ablaze.", true);
+  moves[3]= new Move(330, 800, "Reckless Hit", "Abandon all semblance of\n defence in favor of a stronger\n attack.", true);
+  moves[4]= new Move(50, 800, "Burn", "Scorch an enemy with blazing\n fire.", false);
+  moves[5]= new Move(330, 800, "Freeze", "Freeze an enemy in solid ice\n before shattering it.", false);
+  moves[6]= new Move(50, 880, "Shock", "Strike an enemy with a bolt \nfrom the heavens above.", false);
+  moves[7]= new Move(330, 880, "Flood", "Drown all enemies out with a\n flood", false);
+  moves[8]= new Move(50, 960, "Heal", "Restore some health to yourself", false);
+  moves[9]= new Move(330, 960, "Protect", "Create a barrier from thin air\n that increases your defense for\n 5 turns.", false);
+  moves[1] = new Move(330, 960, "Defend", "", true);
   enemies = new Enemy[3];
   enemies[0] = new Enemy(1350, 350, 5, 15, 1.7, .9, 1, .75, "Dragon", "EnemyNo.1.png");
   enemies[1] = new Enemy(1350, 400, 10, 20, .9, 1.5, 1.8, 2, "Cobra", "EnemyNo.2.png");
@@ -244,45 +245,45 @@ void drawPlay() {
   if (turn==true) {
     rect(0, 726, 550, 300);
     if (abilities == false && spells == false) {
-      Attack.display();
+      moves[0].display();
       text("Abilities", 330, 800);
       text("Spells", 50, 960);
-      Defend.display();
+      moves[1].display();
     } else if (abilities == true && spells == false) {
-      FlameSlash.display();
-      RecklessHit.display();
+      moves[2].display();
+      moves[3].display();
     } else if (abilities == false && spells == true) {
-      Burn.display();
-      Flood.display();
-      Shock.display();
-      Freeze.display();
-      Heal.display();
-      Protect.display();
+      moves[4].display();
+      moves[5].display();
+      moves[6].display();
+      moves[7].display();
+      moves[8].display();
+      moves[9].display();
     }
 
     if (abilities == true && arrowX == 13 && arrowY == 776) {
-      FlameSlash.desc();
+      moves[2].desc();
       text("2/" +Pmp, 400, 680);
     } else if (abilities == true && arrowX == 293 && arrowY == 776) {
-      RecklessHit.desc();
+      moves[3].desc();
       text("2/" +Pmp, 400, 680);
     } else if (spells == true && arrowX == 293 && arrowY == 776) {
-      Freeze.desc();
+      moves[5].desc();
       text("2/" +Pmp, 400, 680);
     } else if (spells == true && arrowX == 13 && arrowY == 776) {
-      Burn.desc();
+      moves[4].desc();
       text("2/" +Pmp, 400, 680);
     } else if (spells == true && arrowX == 13 && arrowY == 856) {
-      Flood.desc();
+      moves[6].desc();
       text("2/" +Pmp, 400, 680 );
     } else if (spells == true && arrowX == 293 && arrowY == 856) {
-      Shock.desc();
+      moves[7].desc();
       text("2/" +Pmp, 400, 680);
     } else if (spells == true && arrowX == 13 && arrowY == 936) {
-      Heal.desc();
+      moves[8].desc();
       text("2/" +Pmp, 400, 680);
     } else if (spells == true && arrowX == 293 && arrowY == 936) {
-      Protect.desc();
+      moves[9].desc();
       text("2/" +Pmp, 400, 680);
     }
   }
