@@ -37,10 +37,10 @@ class Enemy {
     strokeWeight(0);
     fill(0, 0, 200);
     image(enemyImage, x, y);
-    text("HP:", x, y);
-    text(int(hp), x+50, y);
-    text("/", x+98, y);
-    text(int(maxHp), x+105, y);
+    fill(25);
+    rect(x,y-50,400,40,15);
+    fill(180,10,10);
+    rect(x,y-50,hp/maxHp * 400,40,15);
   }
 
   void takeDamage() {
