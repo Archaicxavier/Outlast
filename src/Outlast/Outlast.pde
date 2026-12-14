@@ -5,8 +5,8 @@ Enemy currentEnemy;
 Enemy hola;
 Player bonjour;
 boolean abilities, spells, turn;
-int arrowX, arrowY, Pmp, def, turns,currentFight;
-PImage arrow, bg1,StartTestBg1;
+int arrowX, arrowY, Pmp, def, turns, currentFight;
+PImage arrow, bg1, StartTestBg1;
 char screen;
 void setup() {
   size(1950, 1025);
@@ -27,9 +27,9 @@ void setup() {
   Protect= new Move(330, 960, "Protect", "Create a barrier from thin air\n that increases your defense for\n 5 turns.", false);
   Defend = new Move(330, 960, "Defend", "", true);
   enemies = new Enemy[3];
-  enemies[0] = new Enemy(1350, 350, 5, 15, 2, .9, 1, .75, "Dragon","EnemyNo.1.png");
+  enemies[0] = new Enemy(1350, 350, 5, 15, 2, .9, 1, .75, "Dragon", "EnemyNo.1.png");
   enemies[1] = new Enemy(1350, 400, 10, 20, .9, 2, 3, 4, "Cobra", "EnemyNo.2.png");
-  enemies[2] = new Enemy(1350, 450, 20, 30, .75, .1, 9, .75, "Giant Spider","EnemyNo.3.png");
+  enemies[2] = new Enemy(1350, 450, 20, 30, .75, .1, 9, .75, "Giant Spider", "EnemyNo.3.png");
   currentFight = 0;
   currentEnemy = enemies[currentFight];
   hola = currentEnemy;
@@ -56,6 +56,12 @@ void draw() {
     break;
   case 'w':
     nextFight();
+    break;
+  case 'v':
+    drawWin();
+    break;
+  case 'b':
+    drawBetween();
     break;
   }
 }
@@ -203,7 +209,7 @@ void keyPressed() {
       abilities= false;
     }
   }
-  if (keyCode == ENTER && (screen == 'g' || screen == 'w')) {
+  if (keyCode == ENTER && (screen == 'g' || screen == 'w' || screen == 'v')) {
     bonjour.hp = bonjour.maxHp;
     bonjour.mp = bonjour.maxMp;
     hola.hp = hola.maxHp;
@@ -217,7 +223,11 @@ void keyPressed() {
     arrowY = 776;
     frameCount = 0;
   }
+  if (keyCode == ENTER && (screen == 'b')) {
+    nextFight();
+  }
 }
+
 
 
 void drawStart() {
@@ -305,6 +315,7 @@ void drawPlay() {
   image(arrow, arrowX, arrowY);
 
   hola.display();
+  hola.displayAttackText();
   bonjour.display();
   if (bonjour.hp>bonjour.maxHp) {
     bonjour.hp=bonjour.maxHp;
@@ -312,8 +323,13 @@ void drawPlay() {
   if (bonjour.hp<=0) {
     screen='g';
   }
-  if (hola.hp==0)
-    screen='w';
+  if (hola.hp == 0) {
+    if (currentFight == enemies.length - 1) {
+      screen = 'v';
+    } else {
+      screen = 'b';
+    }
+  }
 }
 
 void nextFight() {
@@ -329,9 +345,25 @@ void nextFight() {
     arrowY = 776;
     frameCount = 0;
     screen = 'p';
+    bonjour.hp = bonjour.maxHp;
+    bonjour.mp = bonjour.maxMp;
   } else {
-    screen = 'w';
+    screen = 'v';
   }
+}
+
+void drawBetween() {
+  background(0);
+  fill(0);
+  rect(width/2-100, height/2-37, 200, 75);
+  fill(255);
+  textSize(80);
+  text("ENEMY FALLEN!", width/2-250, 80);
+  textSize(40);
+  text("Next Fight?", width/2-95, height/2+13);
+  image(arrow, arrowX, arrowY);
+  arrowX=width/2-130;
+  arrowY=height/2-13;
 }
 
 void drawGameOver() {
@@ -356,7 +388,7 @@ void drawWin() {
   rect(width/2-100, height/2-37, 200, 75);
   fill(255);
   textSize(80);
-  text("YOU WIN", width/2-130, 80);
+  text("YOU WIN", width/2-180, 80);
   textSize(40);
   text("Play Again?", width/2-95, height/2+13);
   image(arrow, arrowX, arrowY);
