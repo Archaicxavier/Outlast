@@ -209,7 +209,26 @@ void keyPressed() {
       abilities= false;
     }
   }
-  if (keyCode == ENTER && (screen == 'g' || screen == 'w' || screen == 'v')) {
+  if (keyCode == ENTER && screen == 'v') {
+    currentFight = 0;
+    for (int i = 0; i < enemies.length; i++) {
+      enemies[i].hp = enemies[i].maxHp;
+    }
+    currentEnemy = enemies[0];
+    hola = currentEnemy;
+    bonjour.hp = bonjour.maxHp;
+    bonjour.mp = bonjour.maxMp;
+
+    screen = 'p';
+    turn = true;
+    abilities = false;
+    spells = false;
+
+    arrowX = 13;
+    arrowY = 776;
+    frameCount = 0;
+  }
+  if (keyCode == ENTER && (screen == 'g' || screen == 'w')) {
     bonjour.hp = bonjour.maxHp;
     bonjour.mp = bonjour.maxMp;
     hola.hp = hola.maxHp;
