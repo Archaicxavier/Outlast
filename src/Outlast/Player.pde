@@ -17,9 +17,9 @@ class Player {
     mp=20;
     maxMp=20; // Mana Points allows for magic attacks to be done
     attack=20; // the max damage that can be done at once
-    wisdom=30; // Magic damage for the spells
+    wisdom=15; // Magic damage for the spells
     level = 1;
-    defence = 5; 
+    defence = 10; 
     effect = ' ';
     p1 = loadImage("PlayerMan.png"); // Put the image  in here
     moves = new ArrayList<String>();
