@@ -8,20 +8,20 @@ class Player {
   ArrayList<String> moves;
   String hpLeft;
 
-  // Constructor
-  Player(int x, int y) {
+  // Constructor 
+  Player(int x, int y) { // controls the players attacks, health ETC
     this.x = x;
     this.y = y;
-    hp = 150;
-    maxHp = 150;
+    hp = 150;  // the hp the player has currently
+    maxHp = 150; // max health the player has
     mp=20;
-    maxMp=20;
-    attack=20;
-    wisdom=30;
+    maxMp=20; // Mana Points allows for magic attacks to be done
+    attack=20; // the max damage that can be done at once
+    wisdom=30; // Magic damage for the spells
     level = 1;
-    defence = 5;
+    defence = 5; 
     effect = ' ';
-    p1 = loadImage("PlayerMan.png"); // Put image name in here
+    p1 = loadImage("PlayerMan.png"); // Put the image  in here
     moves = new ArrayList<String>();
   }
 
@@ -39,7 +39,7 @@ class Player {
     text(maxMp, 1848, 1000);
   }
 
-  void attack() {
+  void attack() { 
   }
 
   void takeDamage() {
