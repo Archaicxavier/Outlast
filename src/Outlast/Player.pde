@@ -2,7 +2,8 @@
 class Player {
   // Member variables
   int x, y;
-  int hp, maxHp, level, defence, mp, maxMp, attack, wisdom;
+  float hp, maxHp;
+  int  level, defence, mp, maxMp, attack, wisdom;
   char effect;
   PImage p1;
   ArrayList<String> moves;
@@ -19,7 +20,7 @@ class Player {
     attack=20; // the max damage that can be done at once
     wisdom=15; // Magic damage for the spells
     level = 1;
-    defence = 10; 
+    defence = 15; 
     effect = ' ';
     p1 = loadImage("PlayerMan.png"); // Put the image  in here
     moves = new ArrayList<String>();
@@ -30,9 +31,9 @@ class Player {
     image(p1, x, y);
     fill(0);
     text("HP:", 1730, 950);
-    text(hp, 1785, 950);
+    text(int(hp), 1785, 950);
     text("/", 1835, 950);
-    text(maxHp, 1845, 950);
+    text(int(maxHp), 1845, 950);
     text("MP:", 1740, 1000);
     text(mp, 1800, 1000);
     text("/", 1835, 1000);
