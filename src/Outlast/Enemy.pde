@@ -65,13 +65,13 @@ class Enemy {
     switch (chosenMove) {
     case 0:
       println("Enemy used Bite!");
-      damage = 35;
+      damage = 45;
       attackText = "Enemy Used Bite!";
       break;
 
     case 1:
       println("Enemy used Scratch!");
-      damage = 25;
+      damage = 40;
       attackText = "Enemy Used Scratch!";
       break;
 
@@ -83,7 +83,7 @@ class Enemy {
 
     case 3:
       println("Enemy used Burn!");
-      damage=25;
+      damage=70;
       attackText = "Enemy Used Burn!";
       break;
     }
