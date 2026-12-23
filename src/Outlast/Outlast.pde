@@ -298,7 +298,7 @@ void drawPlay() {
     }
   }
 
-  if (turns>=6 && def==bonjour.defence*2) {
+  if (turns>=6 && def>=bonjour.defence*2) {
     def=bonjour.defence;
     turns=0;
   }
@@ -309,10 +309,11 @@ void drawPlay() {
     arrowY=776;
     abilities=false;
     spells=false;
-    if(defend==true) {
-    bonjour.hp=bonjour.hp-(hola.damage*(int(random(.9,1.1)))+def)*0.2;
-    } else if (defend==false) {
-      bonjour.hp=bonjour.hp-(hola.damage*(int(random(.9,1.1)))+def);
+     
+    if (defend==false) {
+      bonjour.hp=bonjour.hp-(hola.damage*(random(.9,1.1))+def);
+    } else if(defend==true) {
+    bonjour.hp=bonjour.hp-(hola.damage*(random(.9,1.1))+def)*0.2;
     }
     frameCount=0;
   }
